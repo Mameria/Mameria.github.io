@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Тест тортов</title>
+</head>
+<body>
+    <h1>Тест данных тортов</h1>
+    <div id="test-results"></div>
+
+    <script type="module">
+        // Простой тест для проверки данных
+        import { getAllCakes, getCakeById } from './src/data/cakesData.js'
+        
+        const results = document.getElementById('test-results')
+        
+        // Тест 1: Получение всех тортов
+        const allCakes = getAllCakes()
+        results.innerHTML += `<p>✅ Всего тортов: ${allCakes.length}</p>`
+        
+        // Тест 2: Проверка конкретных тортов
+        const cake1 = getCakeById(1)
+        const cake3 = getCakeById(3)
+        
+        results.innerHTML += `<p>✅ Торт ID 1: ${cake1.name}</p>`
+        results.innerHTML += `<p>✅ Торт ID 3: ${cake3.name}</p>`
+        
+        // Тест 3: Проверка несуществующего торта
+        const cakeNotFound = getCakeById(999)
+        results.innerHTML += `<p>✅ Несуществующий торт: ${cakeNotFound ? 'Найден (ошибка!)' : 'Не найден (правильно)'}</p>`
+        
+        // Показать все торты
+        results.innerHTML += '<h2>Все торты:</h2>'
+        allCakes.forEach(cake => {
+            results.innerHTML += `<div style="border: 1px solid #ccc; margin: 10px; padding: 10px;">
+                <h3>${cake.name} (ID: ${cake.id})</h3>
+                <p>Цена: ${cake.price} ₽</p>
+                <p>Категория: ${cake.category}</p>
+                <p>${cake.description}</p>
+            </div>`
+        })
+    </script>
+</body>
+</html>
